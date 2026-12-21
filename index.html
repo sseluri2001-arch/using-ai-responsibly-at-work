@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17365D">
+<title>Using AI Responsibly at Work</title>
+<style>
+@font-face{font-family:Lato;src:url('fonts/Lato2-Regular.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:Lato;src:url('fonts/Lato2-Bold.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:Lato;src:url('fonts/Lato2-Black.woff') format('woff');font-weight:900;font-display:swap}
+:root{--navy:#17365D;--teal:#168C8C;--pale:#F1F6F8;--charcoal:#263238;--line:#dce5e9;--white:#fff;--shadow:0 8px 24px rgba(23,54,93,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f6f8f9;color:var(--charcoal);font-family:Lato,Arial,sans-serif;font-size:17px;line-height:1.65}
+button{font:inherit}
+a{color:var(--teal)}
+.topbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);padding:12px clamp(16px,4vw,48px);display:flex;align-items:center;gap:24px}
+.brand{font-weight:900;letter-spacing:.035em;color:var(--navy);font-size:1.05rem;white-space:nowrap}
+.progress-area{flex:1;min-width:0}
+.progress-meta{display:flex;justify-content:space-between;gap:12px;color:#53636e;font-size:.88rem;margin-bottom:5px}
+.progress-track{height:6px;background:#e6ecef;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--teal);transition:width .25s}
+.layout{max-width:1440px;margin:0 auto;padding:28px clamp(14px,3vw,42px) 64px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px}
+.sidebar{align-self:start;position:sticky;top:88px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:20px 16px;box-shadow:var(--shadow)}
+.sidebar h2{font-size:.85rem;letter-spacing:.09em;color:#61717b;margin:0 0 12px;padding:0 10px}
+.sidebar a{display:block;text-decoration:none;color:#4c5b65;padding:10px 12px;border-radius:5px;margin:3px 0;font-size:.95rem;line-height:1.4}
+.sidebar a:hover,.sidebar a.active{background:#eaf1f4;color:var(--navy);font-weight:700;border-left:4px solid var(--teal);padding-left:8px}
+.mobile-nav-toggle{display:none}
+main{min-width:0;background:#fff;border:1px solid var(--line);border-radius:9px;padding:clamp(22px,4vw,56px);box-shadow:var(--shadow)}
+.cover{display:grid;grid-template-columns:1.05fr .95fr;min-height:340px;border-radius:8px;overflow:hidden;background:var(--white);border:1px solid var(--line);margin-bottom:34px}
+.cover-copy{padding:clamp(28px,4vw,58px);display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;font-weight:900;color:var(--teal);margin:0 0 10px}
+h1{font-size:clamp(2rem,4vw,3.25rem);line-height:1.12;color:var(--navy);margin:0 0 18px;font-weight:900}
+.cover p{font-size:1.05rem;margin:0 0 22px}
+.cover img{width:100%;height:100%;min-height:340px;object-fit:cover;cursor:zoom-in}
+.primary-btn,.action-btn{border:0;border-radius:5px;background:var(--navy);color:#fff;font-weight:700;padding:12px 20px;cursor:pointer;transition:transform .15s,background .15s}
+.primary-btn:hover,.action-btn:hover{background:#214a78;transform:translateY(-1px)}
+section{scroll-margin-top:95px;margin:0 0 38px}
+.section-heading{font-size:clamp(1.35rem,2.2vw,1.65rem);color:var(--navy);font-weight:900;line-height:1.25;margin:0 0 12px}
+p{margin:0 0 14px}
+.lead{font-size:1.04rem}
+.content-card{background:#fff;border:1px solid var(--line);border-radius:7px;padding:clamp(18px,2.6vw,30px);margin:18px 0;box-shadow:0 3px 12px rgba(23,54,93,.035)}
+.pale-card{background:var(--pale);border-color:#e1e9ed}
+.hero-image{display:block;width:100%;height:auto;border-radius:7px;cursor:zoom-in;margin:16px auto 8px}
+.caption{text-align:center;color:#61717b;font-size:.9rem;margin-top:7px}
+.accordion-item{border:1px solid var(--line);border-radius:7px;margin:10px 0;overflow:hidden;background:#fff}
+.accordion-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:16px;padding:16px 18px;border:0;background:#f7f9fa;color:var(--navy);font-weight:700;cursor:pointer}
+.accordion-trigger span:last-child{color:var(--teal);font-size:1.4rem}
+.accordion-panel{padding:16px 18px 18px;display:none}
+.accordion-item.open .accordion-panel{display:block}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:8px;margin-bottom:0}
+.tab-button{min-width:0;min-height:58px;border:1px solid #cbd9df;background:#fff;color:var(--navy);padding:11px 12px;border-radius:6px 6px 0 0;font-weight:700;cursor:pointer;line-height:1.25;text-align:center;overflow-wrap:anywhere}
+.tab-button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab-panel{background:var(--pale);border:1px solid #dbe5e9;border-radius:0 7px 7px 7px;padding:22px;min-height:150px}
+.tab-panel ul{margin:8px 0 0;padding-left:22px}
+.impact{background:var(--pale);border-left:5px solid var(--teal);border-radius:6px;padding:24px 26px;margin:22px 0}
+.impact h3{color:var(--navy);font-size:1.15rem;margin:0 0 5px;font-weight:900}
+.impact .teal-line{color:var(--teal);font-size:1.3rem;font-weight:900;margin:0 0 8px}
+.scenario{display:grid;grid-template-columns:minmax(170px,240px) minmax(0,1fr);gap:24px;align-items:center;background:var(--pale);border:1px solid var(--line);border-radius:8px;padding:24px;margin-top:18px}
+.scenario-person{width:100%;max-height:390px;object-fit:contain;object-position:bottom center;align-self:end}
+.scenario-copy h3{color:var(--navy);font-size:1.25rem;margin:0 0 10px}
+.scenario-question{font-weight:700;color:var(--navy);font-size:1.08rem;margin:14px 0}
+.response-option{display:flex;align-items:flex-start;gap:12px;padding:14px 15px;border:1px solid #cfdce2;border-radius:6px;background:#fff;margin:10px 0;cursor:pointer}
+.response-option input{margin-top:6px;accent-color:var(--teal);flex:0 0 auto}
+.response-option:has(input:checked){border-color:var(--teal);background:#f2fbfb}
+.feedback{padding:14px 16px;border-radius:6px;margin:14px 0;background:#edf7f4;border-left:4px solid var(--teal)}
+.feedback.wrong{background:#fff6ef;border-left-color:#c87938}
+.scenario-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.secondary-btn{border:1px solid var(--navy);background:#fff;color:var(--navy);padding:10px 16px;border-radius:5px;font-weight:700;cursor:pointer}
+.scenario-wrap{display:none}
+.scenario-wrap.show{display:block}
+.quiz-card{background:var(--pale);border:1px solid var(--line);border-radius:7px;padding:22px;margin:16px 0}
+.quiz-card h3{color:var(--navy);font-size:1.08rem;margin:0 0 12px}
+.quiz-option{display:flex;gap:11px;align-items:flex-start;background:#fff;border:1px solid #d5e0e5;border-radius:6px;padding:12px 14px;margin:8px 0;cursor:pointer}
+.quiz-option input{margin-top:6px;accent-color:var(--teal)}
+.quiz-option:has(input:checked){border-color:var(--teal);background:#f4fbfb}
+.quiz-feedback{display:none;margin-top:12px;padding:13px 15px;border-radius:6px;background:#fff4ec;border-left:4px solid #c87938}
+.quiz-feedback.good{background:#edf7f4;border-left-color:var(--teal)}
+.quiz-feedback.show{display:block}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.quiz-status{font-size:.9rem;color:#5e6c75;margin-top:8px}
+.completion{background:var(--navy);color:#fff;min-height:360px;padding:clamp(34px,6vw,70px);border-radius:7px;display:flex;align-items:center;justify-content:center;text-align:center;margin-top:28px}
+.completion-inner{width:100%;max-width:820px;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px}
+.completion h2{color:#fff;font-size:clamp(2rem,3.6vw,2.7rem);font-weight:900;line-height:1.15;margin:0}
+.completion h3{color:#fff;font-size:clamp(1.15rem,2vw,1.45rem);font-weight:900;margin:0}
+.completion p{color:#fff;font-size:1.04rem;margin:0;line-height:1.7}
+.completion .remember{color:#fff;font-size:1.1rem;font-weight:900}
+.lightbox{position:fixed;inset:0;z-index:1000;background:rgba(8,18,31,.93);display:none;align-items:center;justify-content:center;padding:22px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:94vw;max-height:88vh;object-fit:contain;border-radius:5px;box-shadow:0 10px 45px #0008}
+.lightbox-close{position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--navy);font-size:28px;cursor:pointer}
+.lightbox-hint{position:absolute;bottom:12px;color:#fff;font-size:.85rem}
+footer{text-align:center;color:#61717b;font-size:.85rem;padding:24px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static}.sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.cover{grid-template-columns:1fr .9fr}}
+@media(min-width:621px) and (max-width:900px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:620px){
+ body{font-size:16px}.topbar{gap:12px;padding:10px 14px}.brand{font-size:.9rem}.progress-meta{font-size:.78rem}
+ .layout{padding:14px 10px 40px;gap:12px}.sidebar{padding:12px}.sidebar h2{margin-bottom:5px}
+ .sidebar nav{grid-template-columns:1fr 1fr}.sidebar a{font-size:.82rem;padding:8px}
+ main{padding:18px 14px}.cover{grid-template-columns:1fr}.cover-copy{padding:25px 20px}.cover img{min-height:190px;max-height:240px}
+ .scenario{grid-template-columns:1fr;padding:16px;gap:10px}.scenario-person{height:230px;max-height:230px;object-position:center}
+ .tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.tab-button{border-radius:5px;padding:10px 8px;font-size:.85rem;min-height:54px}
+ .tab-panel{border-radius:6px;padding:16px}.completion{min-height:320px;padding:30px 18px}
+ .lightbox{padding:10px}.lightbox img{max-width:96vw;max-height:82vh}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand">USING AI RESPONSIBLY AT WORK</div>
+ <div class="progress-area">
+  <div class="progress-meta"><span id="progress-label">Microlearning</span><span id="progress-percent">0%</span></div>
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+ </div>
+</header>
+<div class="layout">
+ <aside class="sidebar">
+  <h2>COURSE CONTENT</h2>
+  <nav aria-label="Course sections">
+   <a href="#why-ai">Why responsible AI?</a>
+   <a href="#trust-ai">Can you trust AI?</a>
+   <a href="#protect-info">Protect your information</a>
+   <a href="#scenario">Workplace scenario</a>
+   <a href="#knowledge-check">Quick knowledge check</a>
+   <a href="#completion">Course completion</a>
+  </nav>
+ </aside>
+ <main id="course-main">
+  <section class="cover" id="start">
+   <div class="cover-copy">
+    <p class="eyebrow">Workplace learning • Responsible AI</p>
+    <h1>Using AI Responsibly at Work</h1>
+    <p>Learn to recognise the limitations of AI, protect workplace information, and make responsible decisions when using AI-generated content.</p>
+    <button class="primary-btn" id="start-btn">Start learning →</button>
+   </div>
+   <img src="assets/image-MAHeK33MSBA.png" alt="Employee considering responsible AI use at a computer" class="zoomable">
+  </section>
+  <section id="why-ai">
+   <h2 class="section-heading" id="intro-heading"></h2>
+   <div id="intro-paragraph" class="lead"></div>
+  </section>
+  <section id="trust-ai">
+   <h2 class="section-heading" id="trust-heading"></h2>
+   <p id="trust-paragraph"></p>
+   <img class="hero-image zoomable" src="assets/image-MAHeK2xaX4U.jpg" alt="Illustration showing inaccurate information, bias, and outdated information">
+   <p class="caption">Three Important Limitations of AI</p>
+   <div id="limitations"></div>
+  </section>
+  <section id="protect-info">
+   <h2 class="section-heading" id="protect-heading"></h2>
+   <p id="protect-paragraph"></p>
+   <div class="tabs" id="tabs" role="tablist" aria-label="Information to protect"></div>
+   <div class="tab-panel" id="tab-panel" role="tabpanel" tabindex="0"></div>
+   <div class="impact" id="remember"></div>
+  </section>
+  <section id="scenario">
+   <h2 class="section-heading" id="scenario-heading"></h2>
+   <p id="scenario-intro"></p>
+   <div class="scenario" id="scenario-interaction">
+    <img class="scenario-person zoomable" id="scenario-person" src="assets/326_full.png" alt="Laura, a workplace employee">
+    <div class="scenario-copy">
+     <h3 id="scenario-title"></h3>
+     <p id="scenario-description"></p>
+     <div id="scenario-prompt" class="scenario-question"></div>
+     <div id="scenario-options"></div>
+     <div id="scenario-feedback" class="feedback" hidden></div>
+     <div class="scenario-actions">
+      <button class="action-btn" id="scenario-submit">Submit response</button>
+      <button class="secondary-btn" id="scenario-retry" hidden>Try again</button>
+      <button class="secondary-btn" id="scenario-continue" hidden>Continue</button>
+     </div>
+    </div>
+   </div>
+   <div class="scenario-wrap content-card" id="scenario-wrap">
+    <h3 id="scenario-wrap-title" class="section-heading"></h3>
+    <p id="scenario-wrap-text"></p>
+   </div>
+  </section>
+  <section id="knowledge-check">
+   <h2 class="section-heading">Quick Knowledge Check</h2>
+   <p>Answer each question to check your understanding. If your first answer is incorrect, you can try again.</p>
+   <div id="questions"></div>
+  </section>
+  <section id="completion" class="completion">
+   <div class="completion-inner">
+    <h2>Congratulations!</h2>
+    <h3>You've Completed This Microlearning</h3>
+    <p id="completion-copy"></p>
+    <p class="remember">Think critically. Protect information. Use AI responsibly.</p>
+   </div>
+  </section>
+ </main>
+</div>
+<footer>Using AI Responsibly at Work</footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged course image">
+ <button class="lightbox-close" id="lightbox-close" aria-label="Close enlarged image">×</button>
+ <img id="lightbox-image" alt="">
+ <div class="lightbox-hint">Click outside the image or press Escape to close</div>
+</div>
+<script src="course-data.js"></script>
+<script>
+const C=window.COURSE_DATA;
+const $=id=>document.getElementById(id);
+const strip=(s)=>s||'';
+$('intro-heading').textContent=C.intro_heading;
+$('intro-paragraph').textContent=C.intro_paragraph;
+$('trust-heading').textContent=C.trust_heading;
+$('trust-paragraph').textContent=C.trust_paragraph;
+$('protect-heading').textContent=C.protect_heading;
+$('protect-paragraph').textContent=C.protect_paragraph;
+$('scenario-heading').textContent=C.scenario_intro_heading;
+$('scenario-intro').textContent=C.scenario_intro_paragraph;
+$('completion-copy').textContent='You have explored AI limitations, learned to protect workplace information, and practised making responsible decisions when using AI.';
+$('remember').innerHTML='<h3>Remember!</h3><p class="teal-line">Think Before You Share.</p><p>Only enter workplace information into AI tools approved by your organisation, and follow the permitted data-use guidelines.</p>';
+
+C.limitations.forEach((item,i)=>{
+ const wrap=document.createElement('div');wrap.className='accordion-item'+(i===0?' open':'');
+ const btn=document.createElement('button');btn.className='accordion-trigger';btn.type='button';btn.setAttribute('aria-expanded',i===0?'true':'false');
+ btn.innerHTML='<span></span><span aria-hidden="true">'+(i===0?'−':'+')+'</span>';btn.firstElementChild.textContent=item.title;
+ const panel=document.createElement('div');panel.className='accordion-panel';panel.textContent=item.description;
+ btn.addEventListener('click',()=>{const open=wrap.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));btn.lastElementChild.textContent=open?'−':'+'});
+ wrap.append(btn,panel);$('limitations').append(wrap);
+});
+
+let activeTab=0;
+function showTab(index){
+ activeTab=index;
+ [...$('tabs').children].forEach((b,i)=>{b.setAttribute('aria-selected',String(i===index));b.tabIndex=i===index?0:-1});
+ $('tab-panel').innerHTML='';
+ const p=document.createElement('p');p.textContent=C.tabs[index].description;$('tab-panel').append(p);
+}
+C.tabs.forEach((tab,i)=>{
+ const b=document.createElement('button');b.className='tab-button';b.type='button';b.role='tab';b.textContent=tab.title;b.addEventListener('click',()=>showTab(i));$('tabs').append(b);
+});
+showTab(0);
+
+const sc=C.scenario;
+$('scenario-title').textContent=sc.title;
+$('scenario-description').textContent=sc.description;
+$('scenario-prompt').textContent=sc.prompt;
+$('scenario-wrap-title').textContent=sc.wrap_title;
+$('scenario-wrap-text').textContent=sc.wrap_text;
+let scenarioDone=false;
+function setLaura(emotion){
+ const file=sc.poses[emotion]||sc.poses.neutral||'326_full.png';
+ $('scenario-person').src='assets/'+file;
+ $('scenario-person').alt='Laura reacting with a '+emotion+' expression';
+}
+sc.responses.forEach((r,i)=>{
+ const label=document.createElement('label');label.className='response-option';
+ const radio=document.createElement('input');radio.type='radio';radio.name='scenario-answer';radio.value=String(i);
+ const span=document.createElement('span');span.textContent=r.text;
+ label.append(radio,span);$('scenario-options').append(label);
+});
+$('scenario-submit').addEventListener('click',()=>{
+ const selected=document.querySelector('input[name="scenario-answer"]:checked');
+ if(!selected){$('scenario-feedback').hidden=false;$('scenario-feedback').textContent='Please select a response before submitting.';return;}
+ const r=sc.responses[Number(selected.value)];
+ setLaura(r.emotion);
+ $('scenario-feedback').hidden=false;$('scenario-feedback').className='feedback'+(r.correct?'':' wrong');$('scenario-feedback').textContent=r.feedback;
+ if(r.correct){
+  scenarioDone=true;$('scenario-submit').hidden=true;$('scenario-retry').hidden=true;$('scenario-continue').hidden=false;
+ }else{
+  $('scenario-submit').hidden=true;$('scenario-retry').hidden=false;$('scenario-continue').hidden=true;
+ }
+});
+$('scenario-retry').addEventListener('click',()=>{
+ document.querySelectorAll('input[name="scenario-answer"]').forEach(x=>x.checked=false);
+ $('scenario-feedback').hidden=true;$('scenario-submit').hidden=false;$('scenario-retry').hidden=true;setLaura('neutral');
+});
+$('scenario-continue').addEventListener('click',()=>{
+ $('scenario-interaction').style.display='none';$('scenario-wrap').classList.add('show');$('scenario-wrap').scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+C.questions.forEach((q,qi)=>{
+ const card=document.createElement('div');card.className='quiz-card';
+ const h=document.createElement('h3');h.textContent=(qi+1)+'. '+q.question;card.append(h);
+ const group='q-'+qi;
+ q.answers.forEach((a,ai)=>{
+  const label=document.createElement('label');label.className='quiz-option';
+  const radio=document.createElement('input');radio.type='radio';radio.name=group;radio.value=String(ai);
+  const span=document.createElement('span');span.textContent=a.text;
+  label.append(radio,span);card.append(label);
+ });
+ const feedback=document.createElement('div');feedback.className='quiz-feedback';feedback.setAttribute('aria-live','polite');card.append(feedback);
+ const actions=document.createElement('div');actions.className='quiz-actions';
+ const submit=document.createElement('button');submit.className='action-btn';submit.type='button';submit.textContent='Check answer';
+ const retry=document.createElement('button');retry.className='secondary-btn';retry.type='button';retry.textContent='Try again';retry.hidden=true;
+ const status=document.createElement('p');status.className='quiz-status';status.textContent='Choose one answer, then check it.';
+ submit.addEventListener('click',()=>{
+  const selected=card.querySelector('input:checked');
+  if(!selected){feedback.className='quiz-feedback show';feedback.textContent='Please select an answer first.';return;}
+  const answer=q.answers[Number(selected.value)];
+  feedback.className='quiz-feedback show '+(answer.correct?'good':'');
+  feedback.textContent=answer.correct?q.correct_feedback:q.incorrect_feedback;
+  if(answer.correct){submit.hidden=true;retry.hidden=true;status.textContent='Correct — question completed.';card.querySelectorAll('input').forEach(x=>x.disabled=true)}
+  else{submit.hidden=true;retry.hidden=false;status.textContent='Try another answer.'}
+ });
+ retry.addEventListener('click',()=>{
+  card.querySelectorAll('input').forEach(x=>{x.checked=false;x.disabled=false});
+  feedback.className='quiz-feedback';feedback.textContent='';submit.hidden=false;retry.hidden=true;status.textContent='Choose another answer, then check it.';
+ });
+ actions.append(submit,retry);card.append(actions,status);$('questions').append(card);
+});
+
+$('start-btn').addEventListener('click',()=>$('why-ai').scrollIntoView({behavior:'smooth',block:'start'}));
+
+const lightbox=$('lightbox'), lightboxImg=$('lightbox-image');
+function closeLightbox(){lightbox.classList.remove('open');lightboxImg.removeAttribute('src');document.body.style.overflow='';}
+document.querySelectorAll('.zoomable').forEach(img=>img.addEventListener('click',()=>{
+ lightboxImg.src=img.currentSrc||img.src;lightboxImg.alt=img.alt||'Enlarged course image';lightbox.classList.add('open');document.body.style.overflow='hidden';$('lightbox-close').focus();
+}));
+$('lightbox-close').addEventListener('click',closeLightbox);
+lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+document.querySelectorAll('.sidebar a').forEach(a=>a.addEventListener('click',closeLightbox));
+
+const sections=[...document.querySelectorAll('main section[id]')];
+const navLinks=[...document.querySelectorAll('.sidebar a')];
+function updateProgress(){
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ const pct=max>0?Math.min(100,Math.max(0,Math.round(window.scrollY/max*100))):0;
+ $('progress-fill').style.width=pct+'%';$('progress-percent').textContent=pct+'%';
+ let current=sections[0].id;
+ sections.forEach(sec=>{if(sec.getBoundingClientRect().top<window.innerHeight*.42)current=sec.id});
+ navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current));
+}
+window.addEventListener('scroll',updateProgress,{passive:true});window.addEventListener('resize',updateProgress);updateProgress();
+</script>
+</body>
+</html>
